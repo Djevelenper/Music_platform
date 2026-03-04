@@ -1,0 +1,252 @@
+/* Resetovanje i osnove */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fff4e6;
+    color: #4a3d35;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+/* Header */
+header {
+    background: linear-gradient(90deg, #ff8800, #ffa500);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(255, 136, 0, 0.4);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+h1 {
+    font-size: 24px;
+    color: white;
+}
+
+/* Navigacija */
+nav {
+    display: flex;
+    gap: 30px;
+}
+a {
+    text-decoration: none;
+}
+h1 a {
+    
+    color: white;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+h1 a:hover {
+    color: #ffcc66;
+}
+nav a {
+    
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #ffcc66;
+}
+
+/* Menu Toggle Button */
+.menu-toggle {
+    display: none;
+    font-size: 30px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+/* Glavni sadržaj */
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Video lista */
+.videos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+.video-item {
+    background: #ffebd2;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.video-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 136, 0, 0.4);
+}
+
+.video-item video {
+    width: 100%;
+    border-radius: 12px 12px 0 0;
+}
+
+.video-item h3 {
+    padding: 10px;
+    font-size: 20px;
+    color: #d35400;
+}
+
+/* Korisnička sličica */
+.user-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 3px solid #ff8800;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+}
+
+/* Dugmad */
+.button-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 10px;
+    flex-wrap: wrap;
+}
+
+button {
+    background: linear-gradient(90deg, #ff9900, #ff6600);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: linear-gradient(90deg, #ff6600, #ff9900);
+    box-shadow: 0 4px 10px rgba(255, 136, 0, 0.5);
+}
+
+/* Mini Player */
+#mini-player {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 350px;
+    height: 200px;
+    background: rgba(255, 102, 0, 0.9);
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(255, 136, 0, 0.5);
+    display: none;
+}
+
+#mini-player video {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+}
+
+#mini-player.show {
+    display: block;
+}
+
+/* Footer */
+footer {
+    background: #ffcc99;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    font-size: 16px;
+    border-radius: 10px;
+}
+
+/* Responzivnost */
+@media (max-width: 768px) {
+    nav {
+        display: none;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        background-color: #ff8800;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        padding: 10px;
+        box-shadow: 0 4px 15px rgba(255, 136, 0, 0.4);
+        border-radius: 10px;
+    }
+    .menu-toggle {
+        display: block; /* Prikazivanje dugmeta za meni */
+    }
+    /* Kada je navigacija otvorena, prikazujemo je */
+    #navbar.show {
+        display: flex;
+    }
+    .videos {
+        grid-template-columns: 1fr;
+    }
+    .button-group {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        width: 100%;
+    }
+    .button-group button {
+        flex: 0 1 40%;
+        max-width: 200px;
+    }
+    .button-group form {
+        width: 40%;
+        display: flex;
+        justify-content: center;
+    }
+    .button-group a {
+        flex: 0 1 40%;
+        max-width: 200px;
+        text-align: center;
+        padding: 12px 20px;
+        border-radius: 6px;
+        background: linear-gradient(90deg, #ff9900, #ff6600);
+        color: white;
+        font-size: 16px;
+        text-decoration: none;
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .button-group a:hover {
+        background: linear-gradient(90deg, #ff6600, #ff9900);
+    }
+    #mini-player {
+        width: 280px;
+        height: 160px;
+    }
+}
